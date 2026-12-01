@@ -1,0 +1,545 @@
+{
+  "seededAt": 1796117538000,
+  "items": [
+    {
+      "name": "Rubedite Ore",
+      "category": "Blacksmithing",
+      "id": "rubedite_ore",
+      "ttcId": 6473,
+      "quality": "normal",
+      "seedPrice": 45.76,
+      "icon": "res_rubedite_ore"
+    },
+    {
+      "name": "Rubedite Ingot",
+      "category": "Blacksmithing",
+      "id": "rubedite_ingot",
+      "ttcId": 1321,
+      "quality": "normal",
+      "seedPrice": 12.62,
+      "icon": "res_rubedite_ingot"
+    },
+    {
+      "name": "Honing Stone",
+      "category": "Blacksmithing",
+      "id": "honing_stone",
+      "ttcId": 4593,
+      "quality": "fine",
+      "seedPrice": 7.57,
+      "icon": "res_honing_stone"
+    },
+    {
+      "name": "Dwarven Oil",
+      "category": "Blacksmithing",
+      "id": "dwarven_oil",
+      "ttcId": 1016,
+      "quality": "superior",
+      "seedPrice": 10.61,
+      "icon": "res_dwarven_oil"
+    },
+    {
+      "name": "Grain Solvent",
+      "category": "Blacksmithing",
+      "id": "grain_solvent",
+      "ttcId": 4314,
+      "quality": "epic",
+      "seedPrice": 89.76,
+      "icon": null
+    },
+    {
+      "name": "Tempering Alloy",
+      "category": "Blacksmithing",
+      "id": "tempering_alloy",
+      "ttcId": 5687,
+      "quality": "legendary",
+      "seedPrice": 8940.85,
+      "icon": "res_tempering_alloy"
+    },
+    {
+      "name": "Raw Ancestor Silk",
+      "category": "Clothing",
+      "id": "raw_ancestor_silk",
+      "ttcId": 6554,
+      "quality": "normal",
+      "seedPrice": 84.65,
+      "icon": "res_raw_ancestor_silk"
+    },
+    {
+      "name": "Ancestor Silk",
+      "category": "Clothing",
+      "id": "ancestor_silk",
+      "ttcId": 3799,
+      "quality": "normal",
+      "seedPrice": 34.9,
+      "icon": "res_ancestor_silk"
+    },
+    {
+      "name": "Rubedo Hide Scraps",
+      "category": "Clothing",
+      "id": "rubedo_hide_scraps",
+      "ttcId": 6555,
+      "quality": "normal",
+      "seedPrice": 77.75,
+      "icon": "res_rubedo_hide_scraps"
+    },
+    {
+      "name": "Rubedo Leather",
+      "category": "Clothing",
+      "id": "rubedo_leather",
+      "ttcId": 2318,
+      "quality": "normal",
+      "seedPrice": 19.95,
+      "icon": "res_rubedo_leather"
+    },
+    {
+      "name": "Hemming",
+      "category": "Clothing",
+      "id": "hemming",
+      "ttcId": 388,
+      "quality": "fine",
+      "seedPrice": 8.57,
+      "icon": "res_hemming"
+    },
+    {
+      "name": "Embroidery",
+      "category": "Clothing",
+      "id": "embroidery",
+      "ttcId": 1748,
+      "quality": "superior",
+      "seedPrice": 9.79,
+      "icon": "res_embroidery"
+    },
+    {
+      "name": "Elegant Lining",
+      "category": "Clothing",
+      "id": "elegant_lining",
+      "ttcId": 558,
+      "quality": "epic",
+      "seedPrice": 91.11,
+      "icon": "res_elegant_lining"
+    },
+    {
+      "name": "Dreugh Wax",
+      "category": "Clothing",
+      "id": "dreugh_wax",
+      "ttcId": 211,
+      "quality": "legendary",
+      "seedPrice": 7287.84,
+      "icon": "res_dreugh_wax"
+    },
+    {
+      "name": "Rough Ruby Ash",
+      "category": "Woodworking",
+      "id": "rough_ruby_ash",
+      "ttcId": 6536,
+      "quality": "normal",
+      "seedPrice": 12.86,
+      "icon": "res_rough_ruby_ash"
+    },
+    {
+      "name": "Sanded Ruby Ash",
+      "category": "Woodworking",
+      "id": "sanded_ruby_ash",
+      "ttcId": 117,
+      "quality": "normal",
+      "seedPrice": 11.79,
+      "icon": "res_sanded_ruby_ash"
+    },
+    {
+      "name": "Pitch",
+      "category": "Woodworking",
+      "id": "pitch",
+      "ttcId": 4811,
+      "quality": "fine",
+      "seedPrice": 29.19,
+      "icon": null
+    },
+    {
+      "name": "Turpen",
+      "category": "Woodworking",
+      "id": "turpen",
+      "ttcId": 2969,
+      "quality": "superior",
+      "seedPrice": 11.94,
+      "icon": "res_turpen"
+    },
+    {
+      "name": "Mastic",
+      "category": "Woodworking",
+      "id": "mastic",
+      "ttcId": 2070,
+      "quality": "epic",
+      "seedPrice": 109.18,
+      "icon": "res_mastic"
+    },
+    {
+      "name": "Rosin",
+      "category": "Woodworking",
+      "id": "rosin",
+      "ttcId": 2677,
+      "quality": "legendary",
+      "seedPrice": 795.65,
+      "icon": "res_rosin"
+    },
+    {
+      "name": "Platinum Dust",
+      "category": "Jewelry",
+      "id": "platinum_dust",
+      "ttcId": 18023,
+      "quality": "normal",
+      "seedPrice": 136.41,
+      "icon": "res_platinum_dust"
+    },
+    {
+      "name": "Platinum Ounce",
+      "category": "Jewelry",
+      "id": "platinum_ounce",
+      "ttcId": 18031,
+      "quality": "normal",
+      "seedPrice": 85.25,
+      "icon": "res_platinum_ounce"
+    },
+    {
+      "name": "Terne Plating",
+      "category": "Jewelry",
+      "id": "terne_plating",
+      "ttcId": 27550,
+      "quality": "fine",
+      "seedPrice": 22.8,
+      "icon": "res_terne_plating"
+    },
+    {
+      "name": "Iridium Plating",
+      "category": "Jewelry",
+      "id": "iridium_plating",
+      "ttcId": 27545,
+      "quality": "superior",
+      "seedPrice": 30.21,
+      "icon": "res_iridium_plating"
+    },
+    {
+      "name": "Zircon Plating",
+      "category": "Jewelry",
+      "id": "zircon_plating",
+      "ttcId": 27544,
+      "quality": "epic",
+      "seedPrice": 2509.75,
+      "icon": "res_zircon_plating"
+    },
+    {
+      "name": "Chromium Plating",
+      "category": "Jewelry",
+      "id": "chromium_plating",
+      "ttcId": 27586,
+      "quality": "legendary",
+      "seedPrice": 11078.92,
+      "icon": "res_chromium_plating"
+    },
+    {
+      "name": "Ta",
+      "category": "Enchanting",
+      "id": "ta",
+      "ttcId": 623,
+      "quality": "normal",
+      "seedPrice": 19.81,
+      "icon": "res_ta"
+    },
+    {
+      "name": "Denata",
+      "category": "Enchanting",
+      "id": "denata",
+      "ttcId": 5553,
+      "quality": "superior",
+      "seedPrice": 10.05,
+      "icon": "res_denata"
+    },
+    {
+      "name": "Deni",
+      "category": "Enchanting",
+      "id": "deni",
+      "ttcId": 2745,
+      "quality": "normal",
+      "seedPrice": 30.62,
+      "icon": "res_deni"
+    },
+    {
+      "name": "Jejota",
+      "category": "Enchanting",
+      "id": "jejota",
+      "ttcId": 2823,
+      "quality": "fine",
+      "seedPrice": 4.1,
+      "icon": "res_jejota"
+    },
+    {
+      "name": "Rekuta",
+      "category": "Enchanting",
+      "id": "rekuta",
+      "ttcId": 3976,
+      "quality": "epic",
+      "seedPrice": 22.91,
+      "icon": "res_rekuta"
+    },
+    {
+      "name": "Kuta",
+      "category": "Enchanting",
+      "id": "kuta",
+      "ttcId": 1114,
+      "quality": "legendary",
+      "seedPrice": 4904.93,
+      "icon": "res_kuta"
+    },
+    {
+      "name": "Rejera",
+      "category": "Enchanting",
+      "id": "rejera",
+      "ttcId": 3023,
+      "quality": "normal",
+      "seedPrice": 7.59,
+      "icon": "res_rejera"
+    },
+    {
+      "name": "Repora",
+      "category": "Enchanting",
+      "id": "repora",
+      "ttcId": 4422,
+      "quality": "normal",
+      "seedPrice": 64.97,
+      "icon": "res_repora"
+    },
+    {
+      "name": "Hakeijo",
+      "category": "Enchanting",
+      "id": "hakeijo",
+      "ttcId": 4794,
+      "quality": "normal",
+      "seedPrice": 13276.84,
+      "icon": "res_hakeijo"
+    },
+    {
+      "name": "Oko",
+      "category": "Enchanting",
+      "id": "oko",
+      "ttcId": 566,
+      "quality": "normal",
+      "seedPrice": 217.94,
+      "icon": "res_oko"
+    },
+    {
+      "name": "Makko",
+      "category": "Enchanting",
+      "id": "makko",
+      "ttcId": 3916,
+      "quality": "normal",
+      "seedPrice": 32.75,
+      "icon": "res_makko"
+    },
+    {
+      "name": "Columbine",
+      "category": "Alchemy",
+      "id": "columbine",
+      "ttcId": 3200,
+      "quality": "normal",
+      "seedPrice": 733.5,
+      "icon": "res_columbine"
+    },
+    {
+      "name": "Mountain Flower",
+      "category": "Alchemy",
+      "id": "mountain_flower",
+      "ttcId": 5072,
+      "quality": "normal",
+      "seedPrice": 132.35,
+      "icon": "res_mountain_flower"
+    },
+    {
+      "name": "Bugloss",
+      "category": "Alchemy",
+      "id": "bugloss",
+      "ttcId": 3376,
+      "quality": "normal",
+      "seedPrice": 183.03,
+      "icon": "res_bugloss"
+    },
+    {
+      "name": "Dragonthorn",
+      "category": "Alchemy",
+      "id": "dragonthorn",
+      "ttcId": 1412,
+      "quality": "normal",
+      "seedPrice": 45.82,
+      "icon": "res_dragonthorn"
+    },
+    {
+      "name": "Nirnroot",
+      "category": "Alchemy",
+      "id": "nirnroot",
+      "ttcId": 5152,
+      "quality": "normal",
+      "seedPrice": 69.66,
+      "icon": "res_nirnroot"
+    },
+    {
+      "name": "Corn Flower",
+      "category": "Alchemy",
+      "id": "corn_flower",
+      "ttcId": 511,
+      "quality": "normal",
+      "seedPrice": 57.42,
+      "icon": "res_corn_flower"
+    },
+    {
+      "name": "Lady's Smock",
+      "category": "Alchemy",
+      "id": "ladys_smock",
+      "ttcId": 1823,
+      "quality": "normal",
+      "seedPrice": 71.3,
+      "icon": "res_ladys_smock"
+    },
+    {
+      "name": "Wormwood",
+      "category": "Alchemy",
+      "id": "wormwood",
+      "ttcId": 3450,
+      "quality": "normal",
+      "seedPrice": 44.83,
+      "icon": "res_wormwood"
+    },
+    {
+      "name": "Spider Egg",
+      "category": "Alchemy",
+      "id": "spider_egg",
+      "ttcId": 7920,
+      "quality": "normal",
+      "seedPrice": 47.16,
+      "icon": "res_spider_egg"
+    },
+    {
+      "name": "Nightshade",
+      "category": "Alchemy",
+      "id": "nightshade",
+      "ttcId": 8272,
+      "quality": "normal",
+      "seedPrice": 66.93,
+      "icon": "res_nightshade"
+    },
+    {
+      "name": "Blessed Thistle",
+      "category": "Alchemy",
+      "id": "blessed_thistle",
+      "ttcId": 3855,
+      "quality": "normal",
+      "seedPrice": 53.37,
+      "icon": "res_blessed_thistle"
+    },
+    {
+      "name": "Water Hyacinth",
+      "category": "Alchemy",
+      "id": "water_hyacinth",
+      "ttcId": 110,
+      "quality": "normal",
+      "seedPrice": 44.6,
+      "icon": "res_water_hyacinth"
+    },
+    {
+      "name": "Violet Coprinus",
+      "category": "Alchemy",
+      "id": "violet_coprinus",
+      "ttcId": 2590,
+      "quality": "normal",
+      "seedPrice": 464,
+      "icon": "res_violet_coprinus"
+    },
+    {
+      "name": "Bervez Juice",
+      "category": "Alchemy",
+      "id": "bervez_juice",
+      "ttcId": 5661,
+      "quality": "normal",
+      "seedPrice": 41.7,
+      "icon": "res_bervez_juice"
+    },
+    {
+      "name": "Frost Mirriam",
+      "category": "Alchemy",
+      "id": "frost_mirriam",
+      "ttcId": 4548,
+      "quality": "normal",
+      "seedPrice": 24.29,
+      "icon": "res_frost_mirriam"
+    },
+    {
+      "name": "Clam Gall",
+      "category": "Alchemy",
+      "id": "clam_gall",
+      "ttcId": 17604,
+      "quality": "normal",
+      "seedPrice": 300.97,
+      "icon": "res_clam_gall"
+    },
+    {
+      "name": "Powdered Mother of Pearl",
+      "category": "Alchemy",
+      "id": "powdered_mother_of_pearl",
+      "ttcId": 17523,
+      "quality": "normal",
+      "seedPrice": 540.28,
+      "icon": "res_powdered_mother_of_pearl"
+    },
+    {
+      "name": "Lorkhan's Tears",
+      "category": "Alchemy",
+      "id": "lorkhans_tears",
+      "ttcId": 2460,
+      "quality": "normal",
+      "seedPrice": 24.25,
+      "icon": "res_lorkhans_tears"
+    },
+    {
+      "name": "Alkahest",
+      "category": "Alchemy",
+      "id": "alkahest",
+      "ttcId": 7967,
+      "quality": "normal",
+      "seedPrice": 4.91,
+      "icon": "res_alkahest"
+    },
+    {
+      "name": "Perfect Roe",
+      "category": "Provisioning",
+      "id": "perfect_roe",
+      "ttcId": 6132,
+      "quality": "normal",
+      "seedPrice": 31733.91,
+      "icon": "res_perfect_roe"
+    },
+    {
+      "name": "Dragon's Blood",
+      "category": "Provisioning",
+      "id": "dragons_blood",
+      "ttcId": 20157,
+      "quality": "normal",
+      "seedPrice": 1291.29,
+      "icon": "res_dragons_blood"
+    },
+    {
+      "name": "Dragon's Bile",
+      "category": "Provisioning",
+      "id": "dragons_bile",
+      "ttcId": 20267,
+      "quality": "normal",
+      "seedPrice": 55.8,
+      "icon": "res_dragons_bile"
+    },
+    {
+      "name": "Dragon Rheum",
+      "category": "Provisioning",
+      "id": "dragon_rheum",
+      "ttcId": 21009,
+      "quality": "normal",
+      "seedPrice": 1302.07,
+      "icon": "res_dragon_rheum"
+    }
+  ]
+}

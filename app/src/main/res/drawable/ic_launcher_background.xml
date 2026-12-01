@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark leather with a faint warm glow in the centre. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:type="radial"
+        android:gradientRadius="80dp"
+        android:centerX="0.5"
+        android:centerY="0.45"
+        android:startColor="#FF3A2716"
+        android:endColor="#FF120D08" />
+</shape>

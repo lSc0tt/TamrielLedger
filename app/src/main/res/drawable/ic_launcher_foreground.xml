@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gold merchant's scales inside a thin ring. Content stays within the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- ring -->
+    <path
+        android:strokeColor="#FFB08D3E"
+        android:strokeWidth="1.2"
+        android:pathData="M54,22a32,32 0 1,1 0,64a32,32 0 1,1 0,-64z" />
+
+    <!-- finial, post and base -->
+    <path android:fillColor="#FFD9B558" android:pathData="M54,30.5a3,3 0 1,1 0,6a3,3 0 1,1 0,-6z" />
+    <path android:fillColor="#FFD9B558" android:pathData="M52.6,36h2.8v36h-2.8z" />
+    <path android:fillColor="#FFD9B558" android:pathData="M47,70h14v3h-14z" />
+    <path android:fillColor="#FFD9B558" android:pathData="M42,73h24v3.5h-24z" />
+
+    <!-- beam -->
+    <path android:fillColor="#FFD9B558" android:pathData="M33,39h42v2.4h-42z" />
+
+    <!-- strings -->
+    <path
+        android:strokeColor="#FFD9B558"
+        android:strokeWidth="1.1"
+        android:pathData="M35,41.4L29,57M35,41.4L41,57M73,41.4L67,57M73,41.4L79,57" />
+
+    <!-- pans -->
+    <path android:fillColor="#FFD9B558" android:pathData="M27,57h16a8,5.5 0 0,1 -16,0z" />
+    <path android:fillColor="#FFD9B558" android:pathData="M65,57h16a8,5.5 0 0,1 -16,0z" />
+</vector>

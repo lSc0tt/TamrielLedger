@@ -1,0 +1,45 @@
+{
+  "Blacksmithing": [
+    "Rubedite Ore", "Rubedite Ingot", "Honing Stone", "Dwarven Oil", "Grain Solvent", "Tempering Alloy"
+  ],
+  "Clothing": [
+    {"name": "Raw Ancestor Silk", "icon": "File:ON-icon-raw material-Raw Ancestor Silk.png"},
+    "Ancestor Silk",
+    {"name": "Rubedo Hide Scraps", "icon": "File:ON-icon-raw material-Rubedo Hide Scraps.png"},
+    "Rubedo Leather", "Hemming", "Embroidery", "Elegant Lining", "Dreugh Wax"
+  ],
+  "Woodworking": [
+    "Rough Ruby Ash", "Sanded Ruby Ash", "Pitch", "Turpen", "Mastic", "Rosin"
+  ],
+  "Jewelry": [
+    {"name": "Platinum Dust", "icon": "File:ON-icon-dust-Platinum Dust.png"},
+    {"name": "Platinum Ounce", "icon": "File:ON-icon-ounce-Platinum Ounce.png"},
+    {"name": "Terne Plating", "icon": "File:ON-icon-plating-Terne.png"},
+    {"name": "Iridium Plating", "icon": "File:ON-icon-plating-Iridium.png"},
+    {"name": "Zircon Plating", "icon": "File:ON-icon-plating-Zircon.png"},
+    {"name": "Chromium Plating", "icon": "File:ON-icon-plating-Chromium.png"}
+  ],
+  "Enchanting": [
+    {"name": "Ta", "icon": "File:ON-icon-runestone-Ta.png"},
+    "Denata", "Deni",
+    {"name": "Jejota", "icon": "File:ON-icon-runestone-Jejota.png"},
+    {"name": "Rekuta", "icon": "File:ON-icon-runestone-Rekuta.png"},
+    {"name": "Kuta", "icon": "File:ON-icon-runestone-Kuta.png"},
+    {"name": "Rejera", "icon": "File:ON-icon-runestone-Rejera.png"},
+    {"name": "Repora", "icon": "File:ON-icon-runestone-Repora.png"},
+    {"name": "Hakeijo", "icon": "File:ON-icon-runestone-Hakeijo.png"},
+    {"name": "Oko", "icon": "File:ON-icon-runestone-Oko.png"},
+    {"name": "Makko", "icon": "File:ON-icon-runestone-Makko.png"}
+  ],
+  "Alchemy": [
+    "Columbine", "Mountain Flower", "Bugloss", "Dragonthorn", "Nirnroot", "Corn Flower", "Lady's Smock",
+    "Wormwood", "Spider Egg", "Nightshade", "Blessed Thistle", "Water Hyacinth", "Violet Coprinus",
+    "Bervez Juice", "Frost Mirriam", "Clam Gall",
+    {"name": "Powdered Mother of Pearl", "icon": "File:ON-icon-reagent-Powdered Mother of Pearl.png"},
+    {"name": "Lorkhan's Tears", "icon": "File:ON-icon-solvent-Lorkhan's Tears.png"},
+    {"name": "Alkahest", "icon": "File:ON-icon-solvent-Alkahest.png"}
+  ],
+  "Provisioning": [
+    "Perfect Roe", "Dragon's Blood", "Dragon's Bile", "Dragon Rheum"
+  ]
+}

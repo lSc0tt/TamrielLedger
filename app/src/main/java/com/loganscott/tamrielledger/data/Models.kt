@@ -1,0 +1,82 @@
+package com.loganscott.tamrielledger.data
+
+import kotlinx.serialization.Serializable
+
+/** In-game item quality. Drives the coloured frame around each icon, like the ESO inventory. */
+enum class Quality { NORMAL, FINE, SUPERIOR, EPIC, LEGENDARY;
+    companion object {
+        fun parse(s: String?): Quality = entries.firstOrNull { it.name.equals(s, ignoreCase = true) } ?: NORMAL
+    }
+}
+
+/** A tradeable crafting material from the bundled catalog. */
+data class Resource(
+    val id: String,
+    val name: String,
+    val category: String,
+    val ttcId: Int?,
+    val quality: Quality,
+    val seedPrice: Double?,
+    /** Asset file name (without .png) under assets/icons, or null when no icon exists. */
+    val icon: String?,
+)
+
+@Serializable
+enum class PriceSource { TTC, MINE }
+
+@Serializable
+data class PricePoint(val at: Long, val price: Double, val source: PriceSource)
+
+/**
+ * Everything we know about one resource's price.
+ * Dad's own price (if set) always wins over the Trade Centre average.
+ */
+@Serializable
+data class PriceRecord(
+    val ttcPrice: Double? = null,
+    val ttcAt: Long? = null,
+    val myPrice: Double? = null,
+    val myAt: Long? = null,
+    val history: List<PricePoint> = emptyList(),
+) {
+    val price: Double? get() = myPrice ?: ttcPrice
+    val source: PriceSource? get() = when {
+        myPrice != null -> PriceSource.MINE
+        ttcPrice != null -> PriceSource.TTC
+        else -> null
+    }
+    val updatedAt: Long? get() = if (myPrice != null) myAt else ttcAt
+
+    /** Change versus the previous recorded price, as a fraction (0.1 = +10%). */
+    val trend: Double? get() {
+        val current = price ?: return null
+        val previous = history.dropLast(1).lastOrNull()?.price ?: return null
+        if (previous <= 0.0 || history.last().price != current) return null
+        return (current - previous) / previous
+    }
+
+    fun withPoint(point: PricePoint): PriceRecord =
+        copy(history = (history + point).takeLast(MAX_HISTORY))
+
+    companion object { const val MAX_HISTORY = 30 }
+}
+
+@Serializable
+enum class Server(val label: String, val host: String) {
+    NA("PC – North America", "us.tamrieltradecentre.com"),
+    EU("PC – Europe", "eu.tamrieltradecentre.com"),
+}
+
+@Serializable
+data class LedgerLine(val resourceId: String, val quantity: Long)
+
+/** The whole persisted app state, saved as one small JSON file. */
+@Serializable
+data class SavedState(
+    val prices: Map<String, PriceRecord> = emptyMap(),
+    val ledger: List<LedgerLine> = emptyList(),
+    val server: Server = Server.NA,
+    val autoSync: Boolean = true,
+    val lastSyncAt: Long? = null,
+    val lastSelected: String? = null,
+)
