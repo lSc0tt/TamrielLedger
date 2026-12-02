@@ -40,9 +40,9 @@ object TtcClient {
     }
 
     /** Web page listing current trader offers for an item. */
-    fun searchUrl(server: Server, resource: Resource): String {
-        val name = URLEncoder.encode(resource.name, "UTF-8")
-        val id = resource.ttcId?.let { "ItemID=$it&" } ?: ""
+    fun searchUrl(server: Server, item: Tradeable): String {
+        val name = URLEncoder.encode(item.title, "UTF-8")
+        val id = item.ttcId?.let { "ItemID=$it&" } ?: ""
         return "https://${server.host}/pc/Trade/SearchResult?${id}ItemNamePattern=$name&SortBy=Price&SortDirection=Ascending"
     }
 }

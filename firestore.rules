@@ -1,0 +1,57 @@
+rules_version = '2';
+
+// Tamriel Ledger: each signed-in user can only see and change their own profile and characters.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function shortString(v, max) {
+      return v is string && v.size() <= max;
+    }
+
+    // users/{uid}: display name + linked platforms (gamertags).
+    function validProfile(d) {
+      return d.keys().hasOnly(['displayName', 'platforms', 'createdAt', 'updatedAt'])
+        && shortString(d.displayName, 40)
+        && d.platforms is list && d.platforms.size() <= 6
+        && d.updatedAt is int;
+    }
+
+    // users/{uid}/characters/{id}: name, which linked platform it plays on, material inventory.
+    function validCharacter(d) {
+      return d.keys().hasOnly(['name', 'platformId', 'inventory', 'createdAt', 'updatedAt'])
+        && shortString(d.name, 40) && d.name.size() > 0
+        && shortString(d.platformId, 40)
+        && d.inventory is map && d.inventory.size() <= 200
+        && d.updatedAt is int;
+    }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validProfile(request.resource.data);
+
+      match /characters/{charId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validCharacter(request.resource.data);
+      }
+    }
+
+    // Market prices and price history: written only by the recordMarket cloud function,
+    // readable by anyone signed in.
+    match /market/{server} {
+      allow read: if request.auth != null;
+      allow write: if false;
+      match /{rest=**} {
+        allow read: if request.auth != null;
+        allow write: if false;
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

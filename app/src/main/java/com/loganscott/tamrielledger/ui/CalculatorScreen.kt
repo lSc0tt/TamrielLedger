@@ -59,7 +59,7 @@ fun CalculatorScreen(vm: AppViewModel, state: SavedState, contentPadding: Paddin
     val focus = LocalFocusManager.current
 
     val resource = vm.selected
-    val record = state.prices[resource.id] ?: com.loganscott.tamrielledger.data.PriceRecord()
+    val record = state.prices[resource.key] ?: com.loganscott.tamrielledger.data.PriceRecord()
     val unit = record.price
     val qty = vm.quantity
     val total = if (unit != null && qty != null) unit * qty else null
@@ -81,8 +81,8 @@ fun CalculatorScreen(vm: AppViewModel, state: SavedState, contentPadding: Paddin
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     ItemIcon(resource, 80.dp)
                     Column(Modifier.weight(1f).padding(start = 16.dp)) {
-                        Text(resource.name, style = MaterialTheme.typography.headlineSmall)
-                        Text(resource.category, style = MaterialTheme.typography.bodySmall)
+                        Text(resource.title, style = MaterialTheme.typography.headlineSmall)
+                        Text(resource.subtitle, style = MaterialTheme.typography.bodySmall)
                         Spacer(Modifier.height(6.dp))
                         if (unit != null) {
                             GoldAmount("${Format.unit(unit)} each", MaterialTheme.typography.titleMedium.copy(color = Palette.GoldBright), coinSize = 14.dp)
@@ -96,7 +96,7 @@ fun CalculatorScreen(vm: AppViewModel, state: SavedState, contentPadding: Paddin
                     Text("⇄", style = MaterialTheme.typography.headlineMedium, color = Palette.Gold)
                 }
                 Text(
-                    "Tap to choose a different resource",
+                    "Tap to choose a different item",
                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp),
                     color = Palette.ParchmentFaint,
                     modifier = Modifier.padding(top = 8.dp),
@@ -184,17 +184,17 @@ fun CalculatorScreen(vm: AppViewModel, state: SavedState, contentPadding: Paddin
                     var grand = 0.0
                     var missing = false
                     state.ledger.forEachIndexed { index, line ->
-                        val r = vm.catalog.byId[line.resourceId] ?: return@forEachIndexed
-                        val p = state.prices[r.id]?.price
+                        val r = vm.catalog.tradeable(line.resourceId) ?: return@forEachIndexed
+                        val p = state.prices[r.key]?.price
                         if (p == null) missing = true else grand += p * line.quantity
                         Row(
-                            Modifier.fillMaxWidth().clickable { vm.select(r.id); vm.quantityText = line.quantity.toString() }
+                            Modifier.fillMaxWidth().clickable { vm.select(r.key); vm.quantityText = line.quantity.toString() }
                                 .padding(horizontal = 14.dp, vertical = 8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             ItemIcon(r, 40.dp)
                             Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                                Text(r.name, style = MaterialTheme.typography.bodyLarge)
+                                Text(r.title, style = MaterialTheme.typography.bodyLarge)
                                 Text(
                                     "${Format.quantity(line.quantity)} × ${p?.let { Format.unit(it) } ?: "?"}",
                                     style = MaterialTheme.typography.bodySmall,
@@ -236,7 +236,7 @@ fun CalculatorScreen(vm: AppViewModel, state: SavedState, contentPadding: Paddin
 
     if (picking) {
         ResourcePickerSheet(vm, state, onDismiss = { picking = false }) { r ->
-            vm.select(r.id)
+            vm.select(r.key)
             picking = false
         }
     }

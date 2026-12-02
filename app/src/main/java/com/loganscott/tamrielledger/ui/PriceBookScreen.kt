@@ -28,6 +28,13 @@ import com.loganscott.tamrielledger.SyncStatus
 import com.loganscott.tamrielledger.data.PriceRecord
 import com.loganscott.tamrielledger.data.SavedState
 import com.loganscott.tamrielledger.ui.components.CategoryChips
+import com.loganscott.tamrielledger.ui.components.ChoiceRow
+import com.loganscott.tamrielledger.ui.components.ItemIcon
+import com.loganscott.tamrielledger.data.Quality
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import com.loganscott.tamrielledger.ui.components.GoldAmount
 import com.loganscott.tamrielledger.ui.components.GoldButton
 import com.loganscott.tamrielledger.ui.components.OrnamentHeader
@@ -38,14 +45,15 @@ import com.loganscott.tamrielledger.ui.components.TrendBadge
 import com.loganscott.tamrielledger.ui.components.priceSourceText
 import com.loganscott.tamrielledger.ui.theme.Palette
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun PriceBookScreen(vm: AppViewModel, state: SavedState, sync: SyncStatus, contentPadding: PaddingValues) {
     var query by rememberSaveable { mutableStateOf("") }
+    var gearMode by rememberSaveable { mutableStateOf(false) }
     var category by rememberSaveable { mutableStateOf<String?>(null) }
-    var openId by rememberSaveable { mutableStateOf<String?>(null) }
-
-    val list = filterResources(vm.catalog.items, query, category)
-    val grouped = list.groupBy { it.category }
+    var openKey by rememberSaveable { mutableStateOf<String?>(null) }
+    var openGear by rememberSaveable { mutableStateOf<String?>(null) }
+    val gearIndex = rememberGearIndex(vm.catalog, state)
 
     LazyColumn(
         Modifier.fillMaxSize(),
@@ -58,46 +66,97 @@ fun PriceBookScreen(vm: AppViewModel, state: SavedState, sync: SyncStatus, conte
 
         item { SyncPanel(vm, state, sync, Modifier.padding(16.dp)) }
 
-        item { SearchField(query, { query = it }, Modifier.padding(horizontal = 16.dp)) }
-        item { CategoryChips(vm.catalog.categories, category, { category = it }, Modifier.padding(vertical = 10.dp)) }
-
-        grouped.forEach { (cat, resources) ->
-            item(key = "h-$cat") { OrnamentHeader(cat, Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) }
-            items(resources, key = { it.id }) { r ->
-                val rec = state.prices[r.id] ?: PriceRecord()
-                ResourceRow(
-                    resource = r,
-                    record = rec,
-                    caption = priceSourceText(rec),
-                    onClick = { openId = r.id },
-                    trailing = {
-                        Column(horizontalAlignment = Alignment.End) {
-                            val p = rec.price
-                            if (p != null) {
-                                GoldAmount(Format.unit(p), MaterialTheme.typography.titleMedium.copy(color = Palette.GoldBright), coinSize = 14.dp)
-                            } else {
-                                Text("—", style = MaterialTheme.typography.titleMedium)
-                            }
-                            TrendBadge(rec.trend)
-                        }
-                    },
-                )
-            }
-        }
-        if (list.isEmpty()) item {
-            Text(
-                "No resources match.",
-                style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
-                modifier = Modifier.padding(24.dp),
+        item {
+            ChoiceRow(
+                options = listOf(false, true),
+                selected = gearMode,
+                label = { if (it) "Weapons & Armor" else "Materials" },
+                onSelect = { gearMode = it; category = null },
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
             )
         }
-    }
+        item { SearchField(query, { query = it }, Modifier.padding(horizontal = 16.dp)) }
+        item {
+            CategoryChips(
+                if (gearMode) vm.catalog.gearSlots else vm.catalog.categories,
+                category, { category = it }, Modifier.padding(vertical = 10.dp),
+            )
+        }
 
-    openId?.let { id ->
-        vm.catalog.byId[id]?.let { r ->
-            PriceDetailDialog(vm, r, state.prices[id] ?: PriceRecord(), onDismiss = { openId = null })
+        if (gearMode) {
+            val list = filterGear(vm.catalog.gear, query, category)
+            list.groupBy { it.set }.forEach { (set, pieces) ->
+                item(key = "gh-$set") { OrnamentHeader(set, Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) }
+                items(pieces, key = { it.id }) { g ->
+                    GearRow(g, priceRange(gearIndex[g.id], state)) { openGear = g.id }
+                }
+            }
+            if (list.isEmpty()) item { NoMatch() }
+        } else {
+            val list = filterResources(vm.catalog.items, query, category)
+            list.groupBy { it.category }.forEach { (cat, resources) ->
+                item(key = "h-$cat") { OrnamentHeader(cat, Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) }
+                items(resources, key = { it.id }) { r ->
+                    val rec = state.prices[r.id] ?: PriceRecord()
+                    ResourceRow(
+                        item = r,
+                        record = rec,
+                        caption = priceSourceText(rec),
+                        onClick = { openKey = r.id },
+                        trailing = {
+                            Column(horizontalAlignment = Alignment.End) {
+                                val p = rec.price
+                                if (p != null) {
+                                    GoldAmount(Format.unit(p), MaterialTheme.typography.titleMedium.copy(color = Palette.GoldBright), coinSize = 14.dp)
+                                } else {
+                                    Text("—", style = MaterialTheme.typography.titleMedium)
+                                }
+                                TrendBadge(rec.trend)
+                            }
+                        },
+                    )
+                }
+            }
+            if (list.isEmpty()) item { NoMatch() }
         }
     }
+
+    openGear?.let { id ->
+        vm.catalog.gearById[id]?.let { piece ->
+            androidx.compose.material3.ModalBottomSheet(
+                onDismissRequest = { openGear = null },
+                containerColor = Palette.Leather,
+                sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            ) {
+                Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
+                    Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        ItemIcon(piece.variant(Quality.LEGENDARY.ordinal, 0), 64.dp)
+                        Column(Modifier.padding(start = 14.dp)) {
+                            Text(piece.name, style = MaterialTheme.typography.titleLarge)
+                            Text("${piece.set} · ${piece.type}", style = MaterialTheme.typography.bodySmall)
+                            Text("Champion Point 160 prices", style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    VariantChooser(piece, gearIndex[piece.id].orEmpty(), state) { v -> openKey = v.key }
+                }
+            }
+        }
+    }
+    openKey?.let { key ->
+        vm.catalog.tradeable(key)?.let { item ->
+            PriceDetailDialog(vm, item, state.prices[key] ?: PriceRecord(), onDismiss = { openKey = null })
+        }
+    }
+}
+
+@Composable
+private fun NoMatch() {
+    Text(
+        "Nothing matches.",
+        style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
+        modifier = Modifier.padding(24.dp),
+    )
 }
 
 @Composable

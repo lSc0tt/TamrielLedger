@@ -1,0 +1,822 @@
+{
+ "resources": [
+  {
+   "id": "rubedite_ore",
+   "ttcId": 6473
+  },
+  {
+   "id": "rubedite_ingot",
+   "ttcId": 1321
+  },
+  {
+   "id": "honing_stone",
+   "ttcId": 4593
+  },
+  {
+   "id": "dwarven_oil",
+   "ttcId": 1016
+  },
+  {
+   "id": "grain_solvent",
+   "ttcId": 4314
+  },
+  {
+   "id": "tempering_alloy",
+   "ttcId": 5687
+  },
+  {
+   "id": "raw_ancestor_silk",
+   "ttcId": 6554
+  },
+  {
+   "id": "ancestor_silk",
+   "ttcId": 3799
+  },
+  {
+   "id": "rubedo_hide_scraps",
+   "ttcId": 6555
+  },
+  {
+   "id": "rubedo_leather",
+   "ttcId": 2318
+  },
+  {
+   "id": "hemming",
+   "ttcId": 388
+  },
+  {
+   "id": "embroidery",
+   "ttcId": 1748
+  },
+  {
+   "id": "elegant_lining",
+   "ttcId": 558
+  },
+  {
+   "id": "dreugh_wax",
+   "ttcId": 211
+  },
+  {
+   "id": "rough_ruby_ash",
+   "ttcId": 6536
+  },
+  {
+   "id": "sanded_ruby_ash",
+   "ttcId": 117
+  },
+  {
+   "id": "pitch",
+   "ttcId": 4811
+  },
+  {
+   "id": "turpen",
+   "ttcId": 2969
+  },
+  {
+   "id": "mastic",
+   "ttcId": 2070
+  },
+  {
+   "id": "rosin",
+   "ttcId": 2677
+  },
+  {
+   "id": "platinum_dust",
+   "ttcId": 18023
+  },
+  {
+   "id": "platinum_ounce",
+   "ttcId": 18031
+  },
+  {
+   "id": "terne_plating",
+   "ttcId": 27550
+  },
+  {
+   "id": "iridium_plating",
+   "ttcId": 27545
+  },
+  {
+   "id": "zircon_plating",
+   "ttcId": 27544
+  },
+  {
+   "id": "chromium_plating",
+   "ttcId": 27586
+  },
+  {
+   "id": "ta",
+   "ttcId": 623
+  },
+  {
+   "id": "denata",
+   "ttcId": 5553
+  },
+  {
+   "id": "deni",
+   "ttcId": 2745
+  },
+  {
+   "id": "jejota",
+   "ttcId": 2823
+  },
+  {
+   "id": "rekuta",
+   "ttcId": 3976
+  },
+  {
+   "id": "kuta",
+   "ttcId": 1114
+  },
+  {
+   "id": "rejera",
+   "ttcId": 3023
+  },
+  {
+   "id": "repora",
+   "ttcId": 4422
+  },
+  {
+   "id": "hakeijo",
+   "ttcId": 4794
+  },
+  {
+   "id": "oko",
+   "ttcId": 566
+  },
+  {
+   "id": "makko",
+   "ttcId": 3916
+  },
+  {
+   "id": "columbine",
+   "ttcId": 3200
+  },
+  {
+   "id": "mountain_flower",
+   "ttcId": 5072
+  },
+  {
+   "id": "bugloss",
+   "ttcId": 3376
+  },
+  {
+   "id": "dragonthorn",
+   "ttcId": 1412
+  },
+  {
+   "id": "nirnroot",
+   "ttcId": 5152
+  },
+  {
+   "id": "corn_flower",
+   "ttcId": 511
+  },
+  {
+   "id": "ladys_smock",
+   "ttcId": 1823
+  },
+  {
+   "id": "wormwood",
+   "ttcId": 3450
+  },
+  {
+   "id": "spider_egg",
+   "ttcId": 7920
+  },
+  {
+   "id": "nightshade",
+   "ttcId": 8272
+  },
+  {
+   "id": "blessed_thistle",
+   "ttcId": 3855
+  },
+  {
+   "id": "water_hyacinth",
+   "ttcId": 110
+  },
+  {
+   "id": "violet_coprinus",
+   "ttcId": 2590
+  },
+  {
+   "id": "bervez_juice",
+   "ttcId": 5661
+  },
+  {
+   "id": "frost_mirriam",
+   "ttcId": 4548
+  },
+  {
+   "id": "clam_gall",
+   "ttcId": 17604
+  },
+  {
+   "id": "powdered_mother_of_pearl",
+   "ttcId": 17523
+  },
+  {
+   "id": "lorkhans_tears",
+   "ttcId": 2460
+  },
+  {
+   "id": "alkahest",
+   "ttcId": 7967
+  },
+  {
+   "id": "perfect_roe",
+   "ttcId": 6132
+  },
+  {
+   "id": "dragons_blood",
+   "ttcId": 20157
+  },
+  {
+   "id": "dragons_bile",
+   "ttcId": 20267
+  },
+  {
+   "id": "dragon_rheum",
+   "ttcId": 21009
+  }
+ ],
+ "gear": [
+  {
+   "id": "gorethief_bow",
+   "ttcId": 33208
+  },
+  {
+   "id": "gorethief_restoration_staff",
+   "ttcId": 33240
+  },
+  {
+   "id": "gorethief_ring",
+   "ttcId": 33260
+  },
+  {
+   "id": "gorethief_shield",
+   "ttcId": 33237
+  },
+  {
+   "id": "winters_respite_ring",
+   "ttcId": 21535
+  },
+  {
+   "id": "winters_respite_gloves",
+   "ttcId": 21519
+  },
+  {
+   "id": "winters_respite_shoes",
+   "ttcId": 22074
+  },
+  {
+   "id": "winters_respite_breeches",
+   "ttcId": 21711
+  },
+  {
+   "id": "mothers_sorrow_ring",
+   "ttcId": 10368
+  },
+  {
+   "id": "mothers_sorrow_gloves",
+   "ttcId": 9972
+  },
+  {
+   "id": "mothers_sorrow_necklace",
+   "ttcId": 10367
+  },
+  {
+   "id": "mothers_sorrow_bow",
+   "ttcId": 11057
+  },
+  {
+   "id": "powerful_assault_ice_staff",
+   "ttcId": 12837
+  },
+  {
+   "id": "powerful_assault_ring",
+   "ttcId": 12097
+  },
+  {
+   "id": "powerful_assault_inferno_staff",
+   "ttcId": 14680
+  },
+  {
+   "id": "powerful_assault_restoration_staff",
+   "ttcId": 14626
+  },
+  {
+   "id": "oakfathers_retribution_ring",
+   "ttcId": 27981
+  },
+  {
+   "id": "oakfathers_retribution_mace",
+   "ttcId": 27910
+  },
+  {
+   "id": "oakfathers_retribution_sash",
+   "ttcId": 27796
+  },
+  {
+   "id": "oakfathers_retribution_inferno_staff",
+   "ttcId": 27959
+  },
+  {
+   "id": "eternal_vigor_ring",
+   "ttcId": 21523
+  },
+  {
+   "id": "eternal_vigor_girdle",
+   "ttcId": 21547
+  },
+  {
+   "id": "eternal_vigor_cuirass",
+   "ttcId": 22163
+  },
+  {
+   "id": "eternal_vigor_sabatons",
+   "ttcId": 21595
+  },
+  {
+   "id": "orders_wrath_ring",
+   "ttcId": 25443
+  },
+  {
+   "id": "orders_wrath_dagger",
+   "ttcId": 25335
+  },
+  {
+   "id": "orders_wrath_jack",
+   "ttcId": 25371
+  },
+  {
+   "id": "orders_wrath_guards",
+   "ttcId": 25224
+  },
+  {
+   "id": "vicious_death_ring",
+   "ttcId": 7513
+  },
+  {
+   "id": "vicious_death_necklace",
+   "ttcId": 7305
+  },
+  {
+   "id": "vicious_death_axe",
+   "ttcId": 7575
+  },
+  {
+   "id": "vicious_death_lightning_staff",
+   "ttcId": 7665
+  },
+  {
+   "id": "order_of_diagna_ring",
+   "ttcId": 10335
+  },
+  {
+   "id": "order_of_diagna_necklace",
+   "ttcId": 9923
+  },
+  {
+   "id": "order_of_diagna_sabatons",
+   "ttcId": 10151
+  },
+  {
+   "id": "order_of_diagna_cuirass",
+   "ttcId": 10744
+  },
+  {
+   "id": "endurance_ring",
+   "ttcId": 3792
+  },
+  {
+   "id": "endurance_necklace",
+   "ttcId": 1131
+  },
+  {
+   "id": "endurance_bow",
+   "ttcId": 5268
+  },
+  {
+   "id": "endurance_restoration_staff",
+   "ttcId": 2598
+  },
+  {
+   "id": "agility_ring",
+   "ttcId": 1269
+  },
+  {
+   "id": "agility_necklace",
+   "ttcId": 857
+  },
+  {
+   "id": "agility_restoration_staff",
+   "ttcId": 5518
+  },
+  {
+   "id": "agility_bow",
+   "ttcId": 969
+  },
+  {
+   "id": "willpower_ring",
+   "ttcId": 5818
+  },
+  {
+   "id": "willpower_necklace",
+   "ttcId": 4219
+  },
+  {
+   "id": "willpower_restoration_staff",
+   "ttcId": 5272
+  },
+  {
+   "id": "willpower_bow",
+   "ttcId": 1453
+  },
+  {
+   "id": "bulwark_ruination_ring",
+   "ttcId": 30886
+  },
+  {
+   "id": "bulwark_ruination_dagger",
+   "ttcId": 31060
+  },
+  {
+   "id": "bulwark_ruination_bow",
+   "ttcId": 30908
+  },
+  {
+   "id": "bulwark_ruination_battle_axe",
+   "ttcId": 30942
+  },
+  {
+   "id": "syvarras_scales_cuirass",
+   "ttcId": 7735
+  },
+  {
+   "id": "syvarras_scales_bow",
+   "ttcId": 7403
+  },
+  {
+   "id": "syvarras_scales_restoration_staff",
+   "ttcId": 7424
+  },
+  {
+   "id": "syvarras_scales_ring",
+   "ttcId": 7658
+  },
+  {
+   "id": "bahrahas_curse_restoration_staff",
+   "ttcId": 7380
+  },
+  {
+   "id": "bahrahas_curse_bow",
+   "ttcId": 7399
+  },
+  {
+   "id": "bahrahas_curse_shield",
+   "ttcId": 7397
+  },
+  {
+   "id": "bahrahas_curse_dagger",
+   "ttcId": 7395
+  },
+  {
+   "id": "dark_convergence_ring",
+   "ttcId": 24154
+  },
+  {
+   "id": "dark_convergence_lightning_staff",
+   "ttcId": 24158
+  },
+  {
+   "id": "dark_convergence_dagger",
+   "ttcId": 24172
+  },
+  {
+   "id": "dark_convergence_breeches",
+   "ttcId": 24212
+  },
+  {
+   "id": "green_pact_restoration_staff",
+   "ttcId": 11179
+  },
+  {
+   "id": "green_pact_helm",
+   "ttcId": 10241
+  },
+  {
+   "id": "green_pact_cuirass",
+   "ttcId": 10296
+  },
+  {
+   "id": "green_pact_ring",
+   "ttcId": 10779
+  },
+  {
+   "id": "necropotence_ring",
+   "ttcId": 9381
+  },
+  {
+   "id": "necropotence_sash",
+   "ttcId": 1308
+  },
+  {
+   "id": "necropotence_gloves",
+   "ttcId": 3003
+  },
+  {
+   "id": "necropotence_necklace",
+   "ttcId": 9360
+  },
+  {
+   "id": "twin_sisters_ring",
+   "ttcId": 9542
+  },
+  {
+   "id": "twin_sisters_necklace",
+   "ttcId": 9301
+  },
+  {
+   "id": "twin_sisters_boots",
+   "ttcId": 4849
+  },
+  {
+   "id": "twin_sisters_belt",
+   "ttcId": 9373
+  },
+  {
+   "id": "marauders_haste_ring",
+   "ttcId": 20996
+  },
+  {
+   "id": "marauders_haste_breeches",
+   "ttcId": 20902
+  },
+  {
+   "id": "marauders_haste_restoration_staff",
+   "ttcId": 21015
+  },
+  {
+   "id": "marauders_haste_hat",
+   "ttcId": 21008
+  },
+  {
+   "id": "the_morag_tong_ring",
+   "ttcId": 9451
+  },
+  {
+   "id": "the_morag_tong_battle_axe",
+   "ttcId": 9390
+  },
+  {
+   "id": "the_morag_tong_inferno_staff",
+   "ttcId": 9091
+  },
+  {
+   "id": "the_morag_tong_restoration_staff",
+   "ttcId": 9302
+  },
+  {
+   "id": "unfathomable_darkness_ring",
+   "ttcId": 16919
+  },
+  {
+   "id": "unfathomable_darkness_necklace",
+   "ttcId": 17028
+  },
+  {
+   "id": "unfathomable_darkness_bracers",
+   "ttcId": 16842
+  },
+  {
+   "id": "unfathomable_darkness_shield",
+   "ttcId": 16977
+  },
+  {
+   "id": "soulshine_ring",
+   "ttcId": 5400
+  },
+  {
+   "id": "soulshine_necklace",
+   "ttcId": 10916
+  },
+  {
+   "id": "soulshine_sabatons",
+   "ttcId": 11309
+  },
+  {
+   "id": "soulshine_restoration_staff",
+   "ttcId": 10787
+  },
+  {
+   "id": "salvation_ring",
+   "ttcId": 9494
+  },
+  {
+   "id": "salvation_belt",
+   "ttcId": 1561
+  },
+  {
+   "id": "salvation_necklace",
+   "ttcId": 9528
+  },
+  {
+   "id": "salvation_boots",
+   "ttcId": 456
+  },
+  {
+   "id": "hundings_rage_ring",
+   "ttcId": 18278
+  },
+  {
+   "id": "hundings_rage_bracers",
+   "ttcId": 3583
+  },
+  {
+   "id": "hundings_rage_dagger",
+   "ttcId": 1093
+  },
+  {
+   "id": "hundings_rage_jack",
+   "ttcId": 2962
+  },
+  {
+   "id": "night_terror_boots",
+   "ttcId": 11355
+  },
+  {
+   "id": "night_terror_ring",
+   "ttcId": 10961
+  },
+  {
+   "id": "night_terror_bracers",
+   "ttcId": 11015
+  },
+  {
+   "id": "night_terror_necklace",
+   "ttcId": 10943
+  },
+  {
+   "id": "frostbite_ring",
+   "ttcId": 23767
+  },
+  {
+   "id": "frostbite_ice_staff",
+   "ttcId": 23714
+  },
+  {
+   "id": "frostbite_gloves",
+   "ttcId": 23672
+  },
+  {
+   "id": "frostbite_sash",
+   "ttcId": 23633
+  },
+  {
+   "id": "radiant_bastion_ring",
+   "ttcId": 22832
+  },
+  {
+   "id": "radiant_bastion_cuirass",
+   "ttcId": 22677
+  },
+  {
+   "id": "radiant_bastion_sabatons",
+   "ttcId": 22748
+  },
+  {
+   "id": "radiant_bastion_girdle",
+   "ttcId": 22763
+  },
+  {
+   "id": "voidcaller_ring",
+   "ttcId": 22871
+  },
+  {
+   "id": "voidcaller_hat",
+   "ttcId": 22795
+  },
+  {
+   "id": "voidcaller_jerkin",
+   "ttcId": 22877
+  },
+  {
+   "id": "voidcaller_shoes",
+   "ttcId": 22707
+  },
+  {
+   "id": "trinimacs_valor_ring",
+   "ttcId": 11244
+  },
+  {
+   "id": "trinimacs_valor_bow",
+   "ttcId": 11377
+  },
+  {
+   "id": "trinimacs_valor_shoes",
+   "ttcId": 11174
+  },
+  {
+   "id": "trinimacs_valor_hat",
+   "ttcId": 10502
+  },
+  {
+   "id": "shared_pain_dagger",
+   "ttcId": 30912
+  },
+  {
+   "id": "shared_pain_jack",
+   "ttcId": 31020
+  },
+  {
+   "id": "shared_pain_maul",
+   "ttcId": 30985
+  },
+  {
+   "id": "shared_pain_helmet",
+   "ttcId": 30911
+  },
+  {
+   "id": "kynmarchers_cruelty_cuirass",
+   "ttcId": 24387
+  },
+  {
+   "id": "kynmarchers_cruelty_ring",
+   "ttcId": 24626
+  },
+  {
+   "id": "kynmarchers_cruelty_girdle",
+   "ttcId": 24416
+  },
+  {
+   "id": "kynmarchers_cruelty_bow",
+   "ttcId": 24355
+  },
+  {
+   "id": "elf_bane_inferno_staff",
+   "ttcId": 9663
+  },
+  {
+   "id": "elf_bane_cuirass",
+   "ttcId": 2512
+  },
+  {
+   "id": "elf_bane_lightning_staff",
+   "ttcId": 9698
+  },
+  {
+   "id": "elf_bane_bow",
+   "ttcId": 9438
+  },
+  {
+   "id": "wretched_vitality_ring",
+   "ttcId": 24527
+  },
+  {
+   "id": "wretched_vitality_ice_staff",
+   "ttcId": 24796
+  },
+  {
+   "id": "wretched_vitality_restoration_staff",
+   "ttcId": 24439
+  },
+  {
+   "id": "wretched_vitality_bracers",
+   "ttcId": 24589
+  },
+  {
+   "id": "almalexias_mercy_inferno_staff",
+   "ttcId": 9104
+  },
+  {
+   "id": "almalexias_mercy_maul",
+   "ttcId": 10087
+  },
+  {
+   "id": "almalexias_mercy_restoration_staff",
+   "ttcId": 9796
+  },
+  {
+   "id": "almalexias_mercy_battle_axe",
+   "ttcId": 11743
+  },
+  {
+   "id": "ashen_grip_guards",
+   "ttcId": 209
+  },
+  {
+   "id": "ashen_grip_helmet",
+   "ttcId": 838
+  },
+  {
+   "id": "ashen_grip_jack",
+   "ttcId": 2479
+  },
+  {
+   "id": "ashen_grip_belt",
+   "ttcId": 3279
+  }
+ ]
+}

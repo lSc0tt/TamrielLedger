@@ -2,11 +2,41 @@ package com.loganscott.tamrielledger.data
 
 import kotlinx.serialization.Serializable
 
-/** In-game item quality. Drives the coloured frame around each icon, like the ESO inventory. */
-enum class Quality { NORMAL, FINE, SUPERIOR, EPIC, LEGENDARY;
+/**
+ * In-game item quality. Drives the coloured frame around each icon, like the ESO inventory.
+ * The ordinal matches Tamriel Trade Centre's quality index (0 = Normal … 4 = Legendary).
+ */
+enum class Quality(val label: String) {
+    NORMAL("Normal"), FINE("Fine"), SUPERIOR("Superior"), EPIC("Epic"), LEGENDARY("Legendary");
+
     companion object {
         fun parse(s: String?): Quality = entries.firstOrNull { it.name.equals(s, ignoreCase = true) } ?: NORMAL
+        fun fromIndex(i: Int): Quality = entries.getOrElse(i) { NORMAL }
     }
+}
+
+/** Gear traits, indexed the way Tamriel Trade Centre numbers them. */
+object Traits {
+    private val NAMES = listOf(
+        "Powered", "Charged", "Precise", "Infused", "Defending", "Training", "Sharpened", "Decisive",
+        "Sturdy", "Impenetrable", "Reinforced", "Well-Fitted", "Invigorating", "Divines", "Nirnhoned",
+        "Intricate", "Ornate", "Arcane", "Healthy", "Robust", "Special", "Bloodthirsty", "Harmony",
+        "Protective", "Swift", "Triune", "Aggressive", "Augmented", "Bolstered", "Focused", "Prolific",
+        "Quickened", "Shattering", "Soothing", "Vigorous",
+    )
+    fun name(index: Int): String = NAMES.getOrElse(index) { "Trait $index" }
+}
+
+/** Anything with a price: a crafting material, or one quality+trait of a gear piece. */
+sealed interface Tradeable {
+    /** Key into the price book, ledger and character inventories. */
+    val key: String
+    val title: String
+    val subtitle: String
+    /** Asset file name (without .png) under assets/icons, or null when no icon exists. */
+    val icon: String?
+    val quality: Quality
+    val ttcId: Int?
 }
 
 /** A tradeable crafting material from the bundled catalog. */
@@ -14,12 +44,47 @@ data class Resource(
     val id: String,
     val name: String,
     val category: String,
-    val ttcId: Int?,
-    val quality: Quality,
+    override val ttcId: Int?,
+    override val quality: Quality,
     val seedPrice: Double?,
-    /** Asset file name (without .png) under assets/icons, or null when no icon exists. */
-    val icon: String?,
-)
+    override val icon: String?,
+) : Tradeable {
+    override val key: String get() = id
+    override val title: String get() = name
+    override val subtitle: String get() = category
+}
+
+/** One piece of set gear, e.g. "Dagger of the Order's Wrath". Its price depends on quality and trait. */
+data class GearPiece(
+    val id: String,
+    val name: String,
+    val set: String,
+    val type: String,
+    /** Weapons, Armor or Jewelry. */
+    val slot: String,
+    val ttcId: Int,
+    val icon: String,
+    /** Bundled starting prices, "quality|trait" → gold. */
+    val seedPrices: Map<String, Double>,
+) {
+    fun variant(quality: Int, trait: Int) = GearVariant(this, quality, trait)
+}
+
+/** A gear piece at a specific quality and trait — the thing that actually has a price. */
+data class GearVariant(val piece: GearPiece, val qualityIndex: Int, val trait: Int) : Tradeable {
+    override val key: String get() = "$PREFIX${piece.id}|$qualityIndex|$trait"
+    override val title: String get() = piece.name
+    override val subtitle: String get() = "${quality.label} · ${Traits.name(trait)}"
+    override val icon: String get() = piece.icon
+    override val quality: Quality get() = Quality.fromIndex(qualityIndex)
+    override val ttcId: Int get() = piece.ttcId
+
+    companion object {
+        const val PREFIX = "g|"
+        fun isGearKey(key: String) = key.startsWith(PREFIX)
+        fun key(gearId: String, qualityTrait: String) = "$PREFIX$gearId|$qualityTrait"
+    }
+}
 
 @Serializable
 enum class PriceSource { TTC, MINE }

@@ -18,6 +18,15 @@ object Format {
 
     fun quantity(q: Long): String = wholeFormat.format(q)
 
+    /** Axis-style gold: 950, 12K, 1.2M. */
+    fun compact(v: Double): String = when {
+        v >= 1_000_000 -> DecimalFormat("#,##0.#").format(v / 1_000_000) + "M"
+        v >= 10_000 -> wholeFormat.format(v / 1_000) + "K"
+        v >= 1_000 -> DecimalFormat("#,##0.#").format(v / 1_000) + "K"
+        v >= 100 -> wholeFormat.format(v)
+        else -> unitFormat.format(v)
+    }
+
     /**
      * Lenient gold/quantity parsing: "1,250", "12.5", "15k", "1.2m". Returns null if unparseable or negative.
      */

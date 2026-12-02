@@ -54,7 +54,8 @@ class LedgerRepository(context: Context) {
                 val old = prices[id] ?: PriceRecord()
                 var rec = old.copy(ttcPrice = price, ttcAt = now)
                 // Only log history when the price actually moved (and Dad isn't overriding it).
-                if (old.myPrice == null && old.ttcPrice != price) {
+                // Gear history lives in the cloud price series instead, to keep this file small.
+                if (old.myPrice == null && old.ttcPrice != price && !GearVariant.isGearKey(id)) {
                     rec = rec.withPoint(PricePoint(now, price, PriceSource.TTC))
                 }
                 prices[id] = rec
@@ -70,16 +71,22 @@ class LedgerRepository(context: Context) {
 
     /** Give every catalog item the bundled starting price if we have nothing for it yet. */
     private fun seedMissing(s: SavedState): SavedState {
-        val missing = catalog.items.filter { it.id !in s.prices && it.seedPrice != null }
-        if (missing.isEmpty()) return s
-        val seeded = missing.associate { r ->
-            r.id to PriceRecord(
+        val seeded = HashMap<String, PriceRecord>()
+        for (r in catalog.items) {
+            if (r.id in s.prices || r.seedPrice == null) continue
+            seeded[r.id] = PriceRecord(
                 ttcPrice = r.seedPrice,
                 ttcAt = catalog.seededAt,
-                history = listOf(PricePoint(catalog.seededAt, r.seedPrice!!, PriceSource.TTC)),
+                history = listOf(PricePoint(catalog.seededAt, r.seedPrice, PriceSource.TTC)),
             )
         }
-        return s.copy(prices = s.prices + seeded)
+        for (g in catalog.gear) {
+            for ((qt, price) in g.seedPrices) {
+                val key = GearVariant.key(g.id, qt)
+                if (key !in s.prices) seeded[key] = PriceRecord(ttcPrice = price, ttcAt = catalog.seededAt)
+            }
+        }
+        return if (seeded.isEmpty()) s else s.copy(prices = s.prices + seeded)
     }
 
     private fun persist() {

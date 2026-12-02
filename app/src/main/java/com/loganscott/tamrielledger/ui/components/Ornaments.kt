@@ -57,7 +57,7 @@ import androidx.compose.ui.unit.sp
 import com.loganscott.tamrielledger.Format
 import com.loganscott.tamrielledger.data.PriceRecord
 import com.loganscott.tamrielledger.data.PriceSource
-import com.loganscott.tamrielledger.data.Resource
+import com.loganscott.tamrielledger.data.Tradeable
 import com.loganscott.tamrielledger.ui.theme.Cinzel
 import com.loganscott.tamrielledger.ui.theme.Palette
 import kotlin.math.abs
@@ -81,8 +81,8 @@ val LocalIconCache = staticCompositionLocalOf<IconCache> { error("IconCache not 
 
 /** An inventory-style slot: dark well, quality-coloured rim, the item's game icon inside. */
 @Composable
-fun ItemIcon(resource: Resource, size: Dp, modifier: Modifier = Modifier) {
-    val rim = Palette.quality(resource.quality)
+fun ItemIcon(item: Tradeable, size: Dp, modifier: Modifier = Modifier) {
+    val rim = Palette.quality(item.quality)
     val shape = RoundedCornerShape(size * 0.12f)
     Box(
         modifier
@@ -94,18 +94,18 @@ fun ItemIcon(resource: Resource, size: Dp, modifier: Modifier = Modifier) {
             .border(1.5.dp, Brush.verticalGradient(listOf(rim, rim.copy(alpha = 0.45f))), shape),
         contentAlignment = Alignment.Center,
     ) {
-        val bmp = resource.icon?.let { LocalIconCache.current.get(it) }
+        val bmp = item.icon?.let { LocalIconCache.current.get(it) }
         if (bmp != null) {
             Image(
                 bitmap = bmp,
-                contentDescription = resource.name,
+                contentDescription = item.title,
                 modifier = Modifier.fillMaxSize().padding(size * 0.06f),
                 contentScale = ContentScale.Fit,
                 filterQuality = FilterQuality.Medium,
             )
         } else {
             Text(
-                resource.name.take(1),
+                item.title.take(1),
                 fontFamily = Cinzel,
                 fontSize = (size.value * 0.42f).sp,
                 color = rim,
@@ -317,7 +317,7 @@ fun SearchField(value: String, onValueChange: (String) -> Unit, modifier: Modifi
         onValueChange = onValueChange,
         modifier = modifier.fillMaxWidth(),
         singleLine = true,
-        placeholder = { Text("Search resources…", style = MaterialTheme.typography.bodyMedium.copy(color = Color.Unspecified)) },
+        placeholder = { Text("Search…", style = MaterialTheme.typography.bodyMedium.copy(color = Color.Unspecified)) },
         leadingIcon = { SearchGlyph(Modifier.size(20.dp), Palette.ParchmentDim) },
         trailingIcon = if (value.isNotEmpty()) {
             { Text("✕", color = Palette.ParchmentDim, modifier = Modifier.padding(8.dp).clickableNoRipple { onValueChange("") }) }
@@ -350,6 +350,32 @@ fun CategoryChips(categories: List<String>, selected: String?, onSelect: (String
                     selected = isSel,
                     borderColor = Palette.LeatherLine,
                     selectedBorderColor = Palette.Gold,
+                ),
+            )
+        }
+    }
+}
+
+/** A row of mutually exclusive chips, e.g. PC / Xbox / PlayStation. */
+@Composable
+fun <T> ChoiceRow(options: List<T>, selected: T, label: (T) -> String, onSelect: (T) -> Unit, modifier: Modifier = Modifier) {
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        options.forEach { opt ->
+            val isSel = opt == selected
+            FilterChip(
+                selected = isSel,
+                onClick = { onSelect(opt) },
+                label = { Text(label(opt), style = MaterialTheme.typography.labelMedium.copy(color = Color.Unspecified)) },
+                shape = RoundedCornerShape(3.dp),
+                colors = FilterChipDefaults.filterChipColors(
+                    containerColor = Palette.Ink.copy(alpha = 0.5f),
+                    labelColor = Palette.ParchmentDim,
+                    selectedContainerColor = Palette.GoldDeep.copy(alpha = 0.45f),
+                    selectedLabelColor = Palette.GoldBright,
+                ),
+                border = FilterChipDefaults.filterChipBorder(
+                    enabled = true, selected = isSel,
+                    borderColor = Palette.LeatherLine, selectedBorderColor = Palette.Gold,
                 ),
             )
         }
@@ -413,6 +439,62 @@ fun CogGlyph(modifier: Modifier, color: Color) {
         }
         drawCircle(color, r * 0.68f)
         drawCircle(Palette.Leather, r * 0.3f)
+    }
+}
+
+/** Heater shield with a cross: the Characters tab. */
+@Composable
+fun ShieldGlyph(modifier: Modifier, color: Color) {
+    Canvas(modifier) {
+        val w = size.width; val h = size.height
+        val shield = Path().apply {
+            moveTo(w * 0.14f, h * 0.12f)
+            lineTo(w * 0.86f, h * 0.12f)
+            lineTo(w * 0.86f, h * 0.48f)
+            quadraticTo(w * 0.84f, h * 0.8f, w * 0.5f, h * 0.94f)
+            quadraticTo(w * 0.16f, h * 0.8f, w * 0.14f, h * 0.48f)
+            close()
+        }
+        drawPath(shield, color, style = Stroke(w * 0.08f, join = androidx.compose.ui.graphics.StrokeJoin.Round))
+        drawLine(color, Offset(w * 0.5f, h * 0.26f), Offset(w * 0.5f, h * 0.76f), w * 0.07f)
+        drawLine(color, Offset(w * 0.3f, h * 0.42f), Offset(w * 0.7f, h * 0.42f), w * 0.07f)
+    }
+}
+
+/** Head and shoulders: the Profile tab. */
+@Composable
+fun BustGlyph(modifier: Modifier, color: Color) {
+    Canvas(modifier) {
+        val w = size.width; val h = size.height
+        drawCircle(color, w * 0.19f, Offset(w * 0.5f, h * 0.32f), style = Stroke(w * 0.08f))
+        val shoulders = Path().apply {
+            moveTo(w * 0.12f, h * 0.92f)
+            quadraticTo(w * 0.14f, h * 0.6f, w * 0.5f, h * 0.6f)
+            quadraticTo(w * 0.86f, h * 0.6f, w * 0.88f, h * 0.92f)
+        }
+        drawPath(shoulders, color, style = Stroke(w * 0.08f, cap = androidx.compose.ui.graphics.StrokeCap.Round))
+    }
+}
+
+/** A rising price line over an axis: the Market tab. */
+@Composable
+fun ChartGlyph(modifier: Modifier, color: Color) {
+    Canvas(modifier) {
+        val w = size.width; val h = size.height
+        val round = androidx.compose.ui.graphics.StrokeCap.Round
+        drawLine(color, Offset(w * 0.1f, h * 0.1f), Offset(w * 0.1f, h * 0.9f), w * 0.07f, cap = round)
+        drawLine(color, Offset(w * 0.1f, h * 0.9f), Offset(w * 0.92f, h * 0.9f), w * 0.07f, cap = round)
+        val line = Path().apply {
+            moveTo(w * 0.2f, h * 0.72f)
+            lineTo(w * 0.42f, h * 0.48f)
+            lineTo(w * 0.58f, h * 0.6f)
+            lineTo(w * 0.86f, h * 0.24f)
+        }
+        drawPath(
+            line, color,
+            style = Stroke(w * 0.08f, cap = round, join = androidx.compose.ui.graphics.StrokeJoin.Round),
+        )
+        drawCircle(color, w * 0.07f, Offset(w * 0.86f, h * 0.24f))
     }
 }
 

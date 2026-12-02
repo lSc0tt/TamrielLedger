@@ -25,8 +25,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.loganscott.tamrielledger.AccountViewModel
 import com.loganscott.tamrielledger.AppViewModel
 import com.loganscott.tamrielledger.SyncStatus
+import com.loganscott.tamrielledger.data.Profile
 import com.loganscott.tamrielledger.data.SavedState
 import com.loganscott.tamrielledger.data.Server
 import com.loganscott.tamrielledger.ui.components.GoldButton
@@ -35,7 +37,16 @@ import com.loganscott.tamrielledger.ui.components.ScreenTitle
 import com.loganscott.tamrielledger.ui.theme.Palette
 
 @Composable
-fun SettingsScreen(vm: AppViewModel, state: SavedState, sync: SyncStatus, contentPadding: PaddingValues) {
+fun ProfileScreen(
+    vm: AppViewModel,
+    account: AccountViewModel,
+    profile: Profile,
+    email: String?,
+    characterCount: Int,
+    state: SavedState,
+    sync: SyncStatus,
+    contentPadding: PaddingValues,
+) {
     var confirm by rememberSaveable { mutableStateOf<String?>(null) }
 
     Column(
@@ -46,12 +57,29 @@ fun SettingsScreen(vm: AppViewModel, state: SavedState, sync: SyncStatus, conten
             .padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        ScreenTitle("Settings")
+        ScreenTitle("Profile", email)
+
+        OrnatePanel(Modifier.fillMaxWidth()) {
+            Text(profile.displayName, style = MaterialTheme.typography.headlineSmall)
+            Text(
+                "$characterCount character${if (characterCount == 1) "" else "s"}",
+                style = MaterialTheme.typography.bodySmall,
+            )
+            Spacer(Modifier.height(10.dp))
+            profile.platforms.forEach { p ->
+                Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(p.title, style = MaterialTheme.typography.bodyMedium, color = Palette.ParchmentDim, modifier = Modifier.weight(1f))
+                    Text(p.gamertag, style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            GoldButton("Edit profile & platforms", { account.editingProfile = true }, Modifier.fillMaxWidth())
+        }
 
         SyncPanel(vm, state, sync)
 
         OrnatePanel(Modifier.fillMaxWidth()) {
-            Text("MEGASERVER", style = MaterialTheme.typography.labelMedium, color = Palette.Gold)
+            Text("TRADE CENTRE PRICES", style = MaterialTheme.typography.labelMedium, color = Palette.Gold)
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Server.entries.forEach { s ->
@@ -101,7 +129,7 @@ fun SettingsScreen(vm: AppViewModel, state: SavedState, sync: SyncStatus, conten
         OrnatePanel(Modifier.fillMaxWidth()) {
             Text("ABOUT", style = MaterialTheme.typography.labelMedium, color = Palette.Gold)
             Spacer(Modifier.height(6.dp))
-            Text("Tamriel Ledger 1.0", style = MaterialTheme.typography.bodyLarge)
+            Text("Tamriel Ledger 2.0", style = MaterialTheme.typography.bodyLarge)
             Text(
                 "Prices: Tamriel Trade Centre (tamrieltradecentre.com). " +
                     "Item icons via UESP (uesp.net), © ZeniMax Online Studios. " +
@@ -111,25 +139,41 @@ fun SettingsScreen(vm: AppViewModel, state: SavedState, sync: SyncStatus, conten
                 style = MaterialTheme.typography.bodySmall,
             )
         }
+
+        OrnatePanel(Modifier.fillMaxWidth()) {
+            Text("ACCOUNT", style = MaterialTheme.typography.labelMedium, color = Palette.Gold)
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                GoldButton("Sign out", account::signOut, Modifier.weight(1f))
+                GoldButton("Delete account", { confirm = "account" }, Modifier.weight(1f))
+            }
+        }
     }
 
     confirm?.let { what ->
+        val (title, body, action) = when (what) {
+            "prices" -> Triple("Clear your prices?", "Every resource goes back to the Trade Centre price.", "CLEAR")
+            "ledger" -> Triple("Clear the ledger?", "Removes every line from the calculator ledger.", "CLEAR")
+            else -> Triple(
+                "Delete your account?",
+                "This permanently deletes your profile, platforms and every character's inventory. It can't be undone.",
+                "DELETE",
+            )
+        }
         AlertDialog(
             onDismissRequest = { confirm = null },
             containerColor = Palette.Leather,
-            title = { Text(if (what == "prices") "Clear your prices?" else "Clear the ledger?", style = MaterialTheme.typography.headlineSmall) },
-            text = {
-                Text(
-                    if (what == "prices") "Every resource goes back to the Trade Centre price."
-                    else "Removes every line from the calculator ledger.",
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            },
+            title = { Text(title, style = MaterialTheme.typography.headlineSmall) },
+            text = { Text(body, style = MaterialTheme.typography.bodyMedium) },
             confirmButton = {
                 TextButton(onClick = {
-                    if (what == "prices") vm.clearAllMyPrices() else vm.clearLedger()
+                    when (what) {
+                        "prices" -> vm.clearAllMyPrices()
+                        "ledger" -> vm.clearLedger()
+                        else -> account.deleteAccount { vm.clearLedger() }
+                    }
                     confirm = null
-                }) { Text("CLEAR", style = MaterialTheme.typography.labelLarge, color = Palette.Ember) }
+                }) { Text(action, style = MaterialTheme.typography.labelLarge, color = Palette.Ember) }
             },
             dismissButton = {
                 TextButton(onClick = { confirm = null }) {
